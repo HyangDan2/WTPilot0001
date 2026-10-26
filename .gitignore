@@ -7,3 +7,6 @@ logs/
 *.png
 *.csv
 config/*.json
+node_modules/
+dist/
+.DS_Store

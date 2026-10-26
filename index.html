@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5ee" />
+    <meta name="description" content="Explore two-pattern Moiré interference and see an illustrative optical-film haze effect." />
+    <title>Moiré Pattern Viewer · TechnicalHub</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="https://hyangdan2.github.io/TechnicalHub/">TECHNICALHUB</a>
+        <nav aria-label="Site navigation">
+          <a href="https://hyangdan2.github.io/TechnicalHub/#projects">← TechHub</a>
+          <a href="https://hyangdan2.github.io/">Web-HQ <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <a class="return-link" href="https://hyangdan2.github.io/TechnicalHub/#projects">← Back to TechnicalHub</a>
+
+        <section class="profile-heading" aria-labelledby="page-title">
+          <p class="eyebrow">INTERACTIVE OPTICS TOOL</p>
+          <h1 id="page-title">Moiré Pattern Viewer</h1>
+          <p class="summary">Explore how two repeating patterns interfere, then preview how an optical film's illustrative haze can soften the result.</p>
+          <div class="tag-row" aria-label="Project categories">
+            <span class="tag">Image simulation</span>
+            <span class="tag">Optical film</span>
+            <span class="tag">Browser-based</span>
+          </div>
+          <p class="updated">Updated October 26, 2026</p>
+        </section>
+
+        <section class="technology-section" aria-labelledby="technology-title">
+          <h2 id="technology-title" class="section-label">TECHNOLOGY</h2>
+          <dl class="technology-list">
+            <div><dt>TypeScript</dt><dd>Pattern generation and optical-film calculations</dd></div>
+            <div><dt>Canvas 2D</dt><dd>Pixel-level previews and PNG export</dd></div>
+            <div><dt>Vite</dt><dd>Static site build for GitHub Pages</dd></div>
+          </dl>
+        </section>
+
+        <article class="tool-section" aria-labelledby="tool-title">
+          <div class="article-intro">
+            <h2 id="tool-title">Build a Moiré pattern</h2>
+            <p>Set the waveform, spatial frequency, and angle of each pattern. The preview updates as you adjust the controls.</p>
+          </div>
+
+          <div class="simulator" aria-label="Moiré simulator">
+            <aside class="control-panel" aria-label="Simulation settings">
+              <section class="control-group" aria-labelledby="pattern-a-title">
+                <div class="control-heading"><span class="control-index">01</span><h3 id="pattern-a-title">Pattern A</h3></div>
+                <label class="field-label" for="patternAType">Waveform</label>
+                <select id="patternAType" data-param="patternType1">
+                  <option value="sin">Sine</option>
+                  <option value="square">Square</option>
+                  <option value="triangle">Triangle</option>
+                  <option value="checker">Checker</option>
+                  <option value="sawtooth">Sawtooth</option>
+                </select>
+                <div class="range-field">
+                  <label class="field-label" for="frequency1">Frequency <span id="frequency1Value">10</span></label>
+                  <input id="frequency1" data-param="freq1" type="range" min="1" max="128" step="1" value="10" />
+                  <div class="range-ends"><span>1</span><span>128 cycles/image</span></div>
+                </div>
+                <div class="range-field">
+                  <label class="field-label" for="angle1">Angle <span id="angle1Value">0°</span></label>
+                  <input id="angle1" data-param="angle1" type="range" min="-90" max="90" step="1" value="0" />
+                  <div class="range-ends"><span>−90°</span><span>90°</span></div>
+                </div>
+              </section>
+
+              <section class="control-group" aria-labelledby="pattern-b-title">
+                <div class="control-heading"><span class="control-index">02</span><h3 id="pattern-b-title">Pattern B</h3></div>
+                <label class="field-label" for="patternBType">Waveform</label>
+                <select id="patternBType" data-param="patternType2">
+                  <option value="sin">Sine</option>
+                  <option value="square">Square</option>
+                  <option value="triangle">Triangle</option>
+                  <option value="checker">Checker</option>
+                  <option value="sawtooth">Sawtooth</option>
+                </select>
+                <div class="range-field">
+                  <label class="field-label" for="frequency2">Frequency <span id="frequency2Value">11</span></label>
+                  <input id="frequency2" data-param="freq2" type="range" min="1" max="128" step="1" value="11" />
+                  <div class="range-ends"><span>1</span><span>128 cycles/image</span></div>
+                </div>
+                <div class="range-field">
+                  <label class="field-label" for="angle2">Angle <span id="angle2Value">5°</span></label>
+                  <input id="angle2" data-param="angle2" type="range" min="-90" max="90" step="1" value="5" />
+                  <div class="range-ends"><span>−90°</span><span>90°</span></div>
+                </div>
+              </section>
+
+              <section class="film-group" aria-labelledby="film-title">
+                <div class="film-title-row">
+                  <div class="control-heading"><span class="control-index">03</span><h3 id="film-title">Optical Film</h3></div>
+                  <label class="switch-label" for="filmEnabled"><span class="sr-only">Apply optical film</span><input id="filmEnabled" type="checkbox" checked /><span class="switch-track" aria-hidden="true"></span></label>
+                </div>
+                <p class="model-note">Illustrative Gaussian-scattering approximation. This is not an ASTM D1003 measurement.</p>
+                <div id="filmControls">
+                  <div class="range-field">
+                    <label class="field-label" for="hazeLevel">Scattered-light fraction <span id="hazeValue">20%</span></label>
+                    <input id="hazeLevel" type="range" min="0" max="100" step="1" value="20" />
+                    <div class="range-ends"><span>0%</span><span>100%</span></div>
+                  </div>
+                  <div class="range-field">
+                    <label class="field-label" for="scatterSpread">Scattering spread <span id="spreadValue">4 px</span></label>
+                    <input id="scatterSpread" type="range" min="0" max="12" step="0.5" value="4" />
+                    <div class="range-ends"><span>0 px</span><span>12 px</span></div>
+                  </div>
+                  <div class="range-field">
+                    <label class="field-label" for="transmittance">Light transmittance <span id="transmittanceValue">100%</span></label>
+                    <input id="transmittance" type="range" min="50" max="100" step="1" value="100" />
+                    <div class="range-ends"><span>50%</span><span>100%</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="actions">
+                <button id="resetButton" class="button button-secondary" type="button">Reset</button>
+                <button id="saveButton" class="button button-primary" type="button">Save PNG</button>
+              </div>
+              <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+            </aside>
+
+            <section class="preview-panel" aria-labelledby="preview-title">
+              <div class="preview-header">
+                <div><h3 id="preview-title">Preview</h3><p>512 × 512 px</p></div>
+                <span class="preview-badge">BEFORE / AFTER</span>
+              </div>
+              <div class="compare-frame">
+                <canvas id="previewCanvas" width="512" height="512" aria-label="Moiré pattern comparison. Optical-film result is shown to the left of the divider and the original is shown to the right." aria-describedby="compareHelp"></canvas>
+                <span class="compare-label compare-label-left">FILM</span>
+                <span class="compare-label compare-label-right">ORIGINAL</span>
+              </div>
+              <div class="compare-control">
+                <label for="comparePosition">Comparison position</label>
+                <input id="comparePosition" type="range" min="0" max="100" value="50" />
+                <p id="compareHelp">Move the divider to compare the optical-film approximation with the original pattern.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <section class="profile-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">About the haze model</h2>
+          <p>The film preview blends the original image with a spatially blurred component, then applies light transmittance. The Gaussian kernel is a visual approximation; a measured scattering profile or point-spread function would be needed to model a specific film.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="wordmark" href="https://hyangdan2.github.io/TechnicalHub/">TECHNICALHUB</a>
+        <a href="https://hyangdan2.github.io/TechnicalHub/#projects">Back to TechnicalHub ↑</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

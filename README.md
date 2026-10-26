@@ -1,20 +1,43 @@
 # Moiré Pattern Viewer
 
-A PySide6-based visual tool to generate, analyze, and save Moiré pattern images, including FFT-based heatmaps and intensity tracking.
+A browser-based Moiré pattern generator with an illustrative optical-film haze preview. The original PySide6 desktop application remains available in the Python source files.
 
-## Features
+## Web app
 
-- Two-pattern moiré generation with adjustable parameters
-- Live FFT heatmap visualization
-- Moiré intensity tracking and chart
-- Parameter persistence with JSON
-- Save All functionality with timestamped experiment logs
-- ML-ready for classification (planned)
+The static web app uses TypeScript, Vite, and Canvas 2D. It generates two overlaid patterns, then optionally applies a Gaussian-scattering approximation for an optical film. The haze controls are for visualization and are not ASTM D1003 measurements.
 
-## Directory Structure
+### Run locally
 
-- `moire_viewer/`: core GUI and logic
-- `config/`: saved parameters
-- `logs/`: auto-generated experiment logs
-- `models/`: future ML classifier
-- `ui/`: optional QtDesigner files
+```sh
+npm ci
+npm run dev
+```
+
+### Build and preview
+
+```sh
+npm run build
+npm run preview
+```
+
+The production build is written to `dist/`. Vite is configured for the GitHub Pages project path `/WTPilot0001/`.
+
+## Controls
+
+- Pattern A and B each support sine, square, triangle, checker, and sawtooth waveforms.
+- Frequency is measured in cycles per image and ranges from 1 to 128 in the web UI.
+- Angle ranges from -90° to 90°.
+- The Optical Film stage controls diffuse-scatter fraction, scattering spread, and total light transmittance independently.
+- Settings are stored in the current browser profile. **Save PNG** downloads the current rendered output.
+
+## Deployment
+
+`.github/workflows/deploy-pages.yml` builds and deploys the site from `main` through GitHub Pages. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** for the repository.
+
+## Documentation
+
+See [docs/README.md](docs/README.md) for the harness guide, architecture, migration plan, QA plan, and decision records.
+
+## Desktop app
+
+The original PySide6 app is launched with `python main.py` after installing `requirements.txt` in a suitable Python environment. Its desktop-specific save and chart behavior is independent of the static web app.
