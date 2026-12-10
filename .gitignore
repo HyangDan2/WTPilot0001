@@ -5,6 +5,8 @@ __pycache__/
 logs/
 *.thumb.png
 *.png
+# site icons and share cards are part of the build output
+!public/*.png
 *.csv
 config/*.json
 node_modules/
